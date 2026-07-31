@@ -3,16 +3,16 @@ const places = [
     name: "한국교원대",
     category: "대학",
     emoji: "🎓",
-    lat: 36.6103,
-    lng: 127.2472,
+    lat: 36.6098,
+    lng: 127.3599,
     description: "나의 대학교. 교육을 배우고 성장한 소중한 공간."
   },
   {
     name: "미호강",
     category: "자연 · 휴식",
     emoji: "🌊",
-    lat: 36.6350,
-    lng: 127.4780,
+    lat: 36.6232,
+    lng: 127.3511,
     description: "산책과 힐링을 즐기던 강변. 바람 맞으며 쉬어가던 곳."
   },
   {
@@ -25,11 +25,11 @@ const places = [
   },
   {
     name: "목천중학교",
-    category: "중학교",
+    category: "직장",
     emoji: "🏫",
     lat: 36.7850,
     lng: 127.2950,
-    description: "어린 시절을 보낸 중학교. 첫 추억과 친구들이 있는 곳."
+    description: "지금 일하고 있는 직장. 매일 오가며 가르치고 배우는 공간."
   },
   {
     name: "조치원역",

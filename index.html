@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나를 소개하는 웹 지도</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f0f4f8;
+    }
+
+    header {
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    #map {
+      width: 100%;
+      height: calc(100vh - 88px);
+    }
+
+    .emoji-marker {
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      line-height: 1;
+      text-align: center;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .popup-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .popup-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 0.5rem;
+    }
+
+    .popup-desc {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🗺️ 나를 소개하는 웹 지도</h1>
+    <p>나의 학창 시절, 일상, 추억이 담긴 6곳을 지도 위에 표시했습니다.</p>
+  </header>
+
+  <div id="map"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    const places = [
+      {
+        name: "한국교원대",
+        category: "대학",
+        emoji: "🎓",
+        lat: 36.6103,
+        lng: 127.2472,
+        description: "나의 대학교. 교육을 배우고 성장한 소중한 공간."
+      },
+      {
+        name: "미호강",
+        category: "자연 · 휴식",
+        emoji: "🌊",
+        lat: 36.6350,
+        lng: 127.4780,
+        description: "산책과 힐링을 즐기던 강변. 바람 맞으며 쉬어가던 곳."
+      },
+      {
+        name: "오송 PC Tag",
+        category: "PC방 · 취미",
+        emoji: "🎮",
+        lat: 36.6245,
+        lng: 127.3310,
+        description: "친구들과 함께 시간을 보내던 추억의 게임 공간."
+      },
+      {
+        name: "목천중학교",
+        category: "중학교",
+        emoji: "🏫",
+        lat: 36.7850,
+        lng: 127.2950,
+        description: "어린 시절을 보낸 중학교. 첫 추억과 친구들이 있는 곳."
+      },
+      {
+        name: "조치원역",
+        category: "교통 · 역",
+        emoji: "🚉",
+        lat: 36.6016,
+        lng: 127.2989,
+        description: "자주 오가던 기차역. 여행과 일상의 출발점."
+      },
+      {
+        name: "오송역",
+        category: "교통 · KTX",
+        emoji: "🚄",
+        lat: 36.6203,
+        lng: 127.3275,
+        description: "빠르게 이동하던 오송역. 새로운 시작과 만남의 장소."
+      }
+    ];
+
+    const map = L.map("map").setView([36.640, 127.310], 11);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    places.forEach((place) => {
+      const icon = L.divIcon({
+        html: place.emoji,
+        className: "emoji-marker",
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        popupAnchor: [0, -16]
+      });
+
+      const marker = L.marker([place.lat, place.lng], { icon }).addTo(map);
+
+      marker.bindPopup(`
+        <div class="popup-title">${place.emoji} ${place.name}</div>
+        <span class="popup-category">${place.category}</span>
+        <p class="popup-desc">${place.description}</p>
+      `);
+    });
+  </script>
+</body>
+</html>

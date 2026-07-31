@@ -1,0 +1,63 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #f0f4f8;
+}
+
+header {
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.35rem;
+}
+
+header p {
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+#map {
+  width: 100%;
+  height: calc(100vh - 88px);
+}
+
+.emoji-marker {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.popup-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.popup-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  margin-bottom: 0.5rem;
+}
+
+.popup-desc {
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.5;
+}
